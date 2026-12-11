@@ -12,12 +12,11 @@ var GISCUS = {
 (function () {
   'use strict';
   var box = document.getElementById('giscusBox');
-  var note = document.getElementById('giscusNote');
   if (!box) return;
-  if (!GISCUS.repo || !GISCUS.repoId || !GISCUS.categoryId) {
-    if (note) note.hidden = false;
-    return;
-  }
+  // 還沒填好設定：討論區維持隱藏（HTML 預設 hidden）
+  if (!GISCUS.repo || !GISCUS.repoId || !GISCUS.categoryId) return;
+  var sec = document.getElementById('discuss');
+  if (sec) sec.hidden = false;
 
   function theme() {
     var t = document.documentElement.getAttribute('data-theme');
