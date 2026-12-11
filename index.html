@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU 天梯圖 2026｜桌上型與筆電處理器效能排行、CP 值比較</title>
+<meta name="description" content="互動式 CPU 天梯圖：桌上型 Intel、AMD 處理器的遊戲效能、多核心效能、CP 值排行，以及筆電 Intel、AMD、Apple M、Snapdragon 的單核心、多核心排行。可搜尋型號、篩選腳位與預算，勾選後直接比較。繁體中文，手機也好讀。">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="22" height="22">CPU 天梯</a>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深淺色"><span aria-hidden="true">◐</span></button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="device-switch" id="device" role="group" aria-label="裝置類型">
+      <button type="button" data-device="desktop">桌上型</button>
+      <button type="button" data-device="laptop">筆電</button>
+    </div>
+    <h1>CPU 天梯</h1>
+    <p class="lead" id="lead"></p>
+    <p class="hero-meta"><span>收錄 <b id="total"></b> 款</span><span>更新於 <time id="updated"></time></span></p>
+    <p class="sample-note" id="sampleNote" hidden>目前為示意資料：效能分數與價格僅供展示版面，請勿作為購買依據。</p>
+  </section>
+
+  <section class="controls" aria-label="篩選與排序">
+    <div class="controls-top">
+    <div class="mode" id="mode" role="tablist" aria-label="排名依據"></div>
+    <div class="view-switch" id="view" role="group" aria-label="顯示方式">
+      <button type="button" data-view="tier">天梯圖</button>
+      <button type="button" data-view="list">排行榜</button>
+    </div>
+    </div>
+    <p class="mode-desc" id="modeDesc"></p>
+    <div class="filters">
+      <label class="search">
+        <span class="sr">搜尋型號</span>
+        <input type="search" id="q" placeholder="搜尋型號，例如 9800X3D、14600K" autocomplete="off">
+      </label>
+      <div class="chips" id="brand" role="group" aria-label="品牌"></div>
+      <select id="socket" aria-label="篩選"></select>
+      <select id="price" aria-label="預算">
+        <option value="0">不限預算</option>
+        <option value="5000">5,000 元以下</option>
+        <option value="10000">10,000 元以下</option>
+        <option value="15000">15,000 元以下</option>
+        <option value="20000">20,000 元以下</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="tier-wrap" id="tierWrap" aria-live="polite">
+    <div class="tier" id="tier"></div>
+    <p class="tier-legend">同一列＝效能相近，越上面越快。點型號可加入比較；分數前有「≈」的是推估值。</p>
+  </section>
+  <section class="ladder" id="ladder" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>找不到符合條件的 CPU，試試放寬篩選條件。</p>
+
+  <section class="article">
+    <h2>怎麼看這張天梯圖？</h2>
+    <div id="aboutDesktop">
+    <h3>遊戲效能</h3>
+    <p>採用 TechPowerUp 以 RTX 5090 在 1080p 測試多款遊戲的平均幀數，最快的處理器設為 100。解析度越高，瓶頸越偏向顯示卡，CPU 之間的差距會變小。</p>
+    <h3>多核心效能</h3>
+    <p>採用 TechPowerUp 的應用程式總分（算圖、影片轉檔、編譯、壓縮等數十項測試），最快的處理器設為 100。常剪片、算圖、開直播的人看這一項。</p>
+    <h3>CP 值</h3>
+    <p>把綜合效能（遊戲 60%、多核心 40%）除以原價屋的台灣售價，最划算的處理器設為 100。價格會變動，暫時查不到報價的型號不列入 CP 值排行。</p>
+    <h3>選購小提醒</h3>
+    <ul>
+      <li>型號結尾有 <b>F</b> 的 Intel 處理器、以及 AMD Ryzen 5000 系列沒有內建顯示，一定要另外買顯示卡。</li>
+      <li>AM5 和 LGA1851 只支援 DDR5 記憶體；LGA1700 依主機板不同，可能是 DDR4 或 DDR5。</li>
+      <li>X3D 系列有大量快取，遊戲表現特別好，多核心工作則不一定比較快。</li>
+    </ul>
+    <h3>標示「推估」的型號</h3>
+    <p>大部分分數直接來自同一篇評測。少數型號不在那篇評測裡，改從 TechPowerUp 的其他評測或 Tom's Hardware 的 CPU 階層表，以兩邊都有測到的 CPU 當橋梁換算；i5-14400、Ryzen 5 7500F 則參考同晶片、時脈幾乎一樣的型號。因為顯示卡和測試項目不同，推估值可能有幾 % 的誤差。型號後面的「/ 14600KF」這類寫法，代表效能相同、只差在沒有內建顯示的版本。</p>
+    </div>
+    <div id="aboutLaptop" hidden>
+    <h3>單核心效能</h3>
+    <p>採用 Notebookcheck 收集多台筆電的 Geekbench 6 單核心平均分數，最高的處理器設為 100。單核心越強，開程式、瀏覽網頁和玩遊戲的反應越快。</p>
+    <h3>多核心效能</h3>
+    <p>採用 Geekbench 6 多核心平均分數，最高的處理器設為 100。常剪片、算圖、寫程式的人看這一項。Geekbench 6 在 Intel、AMD、Apple、高通上都能原生執行，跨平台比較比較公平。</p>
+    <h3>選購小提醒</h3>
+    <ul>
+      <li>筆電 CPU 不能單獨購買，同一顆 CPU 放在不同筆電裡，功耗設定與散熱不同，實際表現可能差 10～20%。</li>
+      <li><b>HX</b> 系列效能最強，但多半用在較重的電競筆電；<b>H／HS</b> 兼顧效能與攜帶；<b>U、V</b>、Apple M（非 Pro／Max）與 Snapdragon 主打輕薄長續航。</li>
+      <li>Apple M 系列只能用 macOS；Snapdragon 是 ARM 架構的 Windows，部分舊軟體與遊戲需要轉譯或無法執行。</li>
+      <li>玩遊戲主要看顯示卡，CPU 單核心夠強就好，不必追最高的多核心分數。</li>
+    </ul>
+    </div>
+    <h3>資料來源</h3>
+    <ul id="sources"></ul>
+  </section>
+  <section class="discuss" id="discuss">
+    <h2>討論區</h2>
+    <p class="discuss-lead">想問怎麼選、分享使用心得，或發現資料有誤，都歡迎留言。留言需要 GitHub 帳號登入。</p>
+    <p class="discuss-note" id="giscusNote" hidden>討論區設定中，很快就會開放。</p>
+    <div id="giscusBox"></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>桌上型效能分數依 TechPowerUp 等公開評測換算，價格為原價屋報價；筆電分數依 Notebookcheck 的 Geekbench 6 平均值換算。實際以店家與產品為準。</p>
+  <p>© <span id="year">2026</span> CPU 天梯</p>
+</div></footer>
+
+<div class="compare-bar" id="compareBar" hidden>
+  <div class="wrap">
+    <div class="cmp-list" id="compareChips"></div>
+    <div class="cmp-actions">
+      <button type="button" class="ghost" id="compareClear">清除</button>
+      <button type="button" class="primary" id="compareGo">比較</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="compareDlg" aria-labelledby="cmpTitle">
+  <div class="dlg-head">
+    <h2 id="cmpTitle">CPU 比較</h2>
+    <button type="button" class="ghost" id="dlgClose">關閉</button>
+  </div>
+  <div id="compareBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/laptop.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/comments.js"></script>
+</body>
+</html>

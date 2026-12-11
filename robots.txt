@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mm05111126.github.io/cpu-tier/sitemap.xml
