@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mm05111126.github.io/CPU-tier/sitemap.xml
+Sitemap: https://cpu-power-tier.github.io/CPU-tier/sitemap.xml
